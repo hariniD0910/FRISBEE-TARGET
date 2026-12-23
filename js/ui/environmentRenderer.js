@@ -407,6 +407,18 @@ window.SkyboundEnvironment = (function () {
         ctx.restore();
       }
 
+      // Level 5: Celestial Crown golden championship aura
+      if (levelIndex === 4) {
+        ctx.save();
+        const crownGlow = ctx.createRadialGradient(640, 180, 20, 640, 180, 420);
+        crownGlow.addColorStop(0, "rgba(255, 215, 102, 0.36)");
+        crownGlow.addColorStop(0.6, "rgba(255, 209, 102, 0.12)");
+        crownGlow.addColorStop(1, "rgba(255, 209, 102, 0)");
+        ctx.fillStyle = crownGlow;
+        ctx.fillRect(0, 0, width, height);
+        ctx.restore();
+      }
+
       // Level 4: Rainbow Canopy rainbow bridge
       if (levelIndex === 3) {
         const colors = ["#f472b6", "#ffd166", "#5eead4", "#7ec8f8", "#c4b5fd"];
@@ -419,6 +431,18 @@ window.SkyboundEnvironment = (function () {
           ctx.arc(640, 560, 290 - i * 8, Math.PI * 1.12, Math.PI * 1.88);
           ctx.stroke();
         });
+        ctx.restore();
+      }
+
+      // Level 5: Celestial Crown golden championship aura
+      if (levelIndex === 4) {
+        ctx.save();
+        const crownGlow = ctx.createRadialGradient(640, 180, 20, 640, 180, 420);
+        crownGlow.addColorStop(0, "rgba(255, 215, 102, 0.36)");
+        crownGlow.addColorStop(0.6, "rgba(255, 209, 102, 0.12)");
+        crownGlow.addColorStop(1, "rgba(255, 209, 102, 0)");
+        ctx.fillStyle = crownGlow;
+        ctx.fillRect(0, 0, width, height);
         ctx.restore();
       }
 
@@ -473,6 +497,18 @@ window.SkyboundEnvironment = (function () {
         ctx.beginPath();
         ctx.ellipse(0, 0, mote.size, mote.size * 0.55, 0, 0, Math.PI * 2);
         ctx.fill();
+        ctx.restore();
+      }
+
+      // Level 5: Celestial Crown golden championship aura
+      if (levelIndex === 4) {
+        ctx.save();
+        const crownGlow = ctx.createRadialGradient(640, 180, 20, 640, 180, 420);
+        crownGlow.addColorStop(0, "rgba(255, 215, 102, 0.36)");
+        crownGlow.addColorStop(0.6, "rgba(255, 209, 102, 0.12)");
+        crownGlow.addColorStop(1, "rgba(255, 209, 102, 0)");
+        ctx.fillStyle = crownGlow;
+        ctx.fillRect(0, 0, width, height);
         ctx.restore();
       }
     }
