@@ -1,0 +1,80 @@
+/* ==========================================================================
+   FRISBEE TARGET: THE ART OF FLIGHT — Base Styles
+   ========================================================================== */
+
+:root {
+  --bg-deep: #090d1a;
+  --bg-surface: #121a2f;
+  --accent-cyan: #00e5ff;
+  --accent-gold: #ffd166;
+  --text-primary: #f4f7ff;
+  --text-muted: #93a4c8;
+  --border-glow: rgba(0, 229, 255, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #162244 0%, var(--bg-deep) 70%);
+  color: var(--text-primary);
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  padding: 16px;
+}
+
+#game-wrapper {
+  width: 100%;
+  max-width: 1280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.game-header {
+  text-align: center;
+}
+
+.game-title {
+  font-size: 2rem;
+  letter-spacing: 0.16em;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+}
+
+.game-subtitle {
+  font-size: 0.85rem;
+  letter-spacing: 0.32em;
+  color: var(--accent-gold);
+  margin-top: 4px;
+}
+
+.canvas-container {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-glow);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(0, 229, 255, 0.12);
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.game-footer {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
