@@ -106,6 +106,7 @@
 
     window.SkyboundState.update(dt);
     window.SkyboundHUD.update(dt);
+    window.SkyboundTutorial.update(dt);
   }
 
   function render() {
@@ -161,6 +162,7 @@
 
     window.SkyboundAimControls.attach(canvas);
     window.SkyboundHUD.init();
+    window.SkyboundTutorial.init();
     bindShowcaseControls();
     runBootSequence();
   }

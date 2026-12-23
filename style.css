@@ -723,3 +723,60 @@ body {
   color: var(--sb-sky-zenith);
   transition: transform 0.2s ease;
 }
+
+/* ==========================================================================
+   Level 1 Progressive Tutorial Banner (Bottom-Center)
+   ========================================================================== */
+
+#tutorial-banner {
+  position: fixed;
+  bottom: var(--sb-space-4);
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 30;
+  width: min(560px, 92vw);
+  padding: var(--sb-space-3) var(--sb-space-5);
+  border-radius: var(--sb-radius-md);
+  background: var(--sb-grad-glass);
+  border: 2px solid rgba(255, 255, 255, 0.94);
+  box-shadow: var(--sb-shadow-elevated);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+#tutorial-banner.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+#tutorial-banner.is-success {
+  border-color: var(--sb-mint-meadow);
+  box-shadow: 0 12px 28px rgba(15, 118, 110, 0.28);
+}
+
+.sb-tutorial-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sb-space-3);
+  margin-bottom: var(--sb-space-1);
+}
+
+#tutorial-title {
+  font-family: var(--sb-font-display);
+  font-size: var(--sb-text-xs);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sb-lavender-deep);
+}
+
+#tutorial-text {
+  font-size: var(--sb-text-sm);
+  font-weight: 600;
+  color: var(--sb-ink-twilight);
+}
