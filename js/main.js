@@ -62,6 +62,7 @@
 
     setTimeout(() => {
       loadingScreen.classList.add("is-hidden");
+      window.SkyboundState.goToMainMenu();
       startGameLoop();
     }, 680);
   }
@@ -90,12 +91,20 @@
   }
 
   function update(dt) {
-    elapsedTime += dt;
-    window.SkyboundEnvironment.update(dt, LOGICAL_WIDTH);
+    const currentState = window.SkyboundState.getState();
+
+    // Pausing freezes gameplay timers and moving objects
+    if (currentState !== window.GAME_STATES.PAUSED) {
+      elapsedTime += dt;
+      window.SkyboundEnvironment.update(dt, LOGICAL_WIDTH);
+    }
+
+    window.SkyboundState.update(dt);
   }
 
   function render() {
     window.SkyboundEnvironment.render(ctx, LOGICAL_WIDTH, LOGICAL_HEIGHT, elapsedTime);
+    window.SkyboundState.render(ctx, LOGICAL_WIDTH, LOGICAL_HEIGHT);
   }
 
   function gameLoop(timestamp) {
