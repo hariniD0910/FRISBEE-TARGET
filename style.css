@@ -635,3 +635,91 @@ body {
     max-height: 70vh;
   }
 }
+
+/* ==========================================================================
+   Gameplay HUD (Top Bar, Non-Intrusive)
+   ========================================================================== */
+
+#gameplay-hud {
+  position: fixed;
+  top: var(--sb-space-3);
+  left: var(--sb-space-4);
+  right: var(--sb-space-4);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sb-space-3);
+  flex-wrap: wrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+#gameplay-hud.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.sb-hud-group {
+  display: flex;
+  align-items: center;
+  gap: var(--sb-space-2);
+  flex-wrap: wrap;
+  pointer-events: auto;
+}
+
+.sb-hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sb-space-2);
+  padding: 6px 14px;
+  border-radius: var(--sb-radius-pill);
+  background: var(--sb-grad-glass);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow: var(--sb-shadow-soft);
+  font-size: var(--sb-text-xs);
+  font-weight: 800;
+  color: var(--sb-ink-twilight);
+}
+
+.sb-hud-pill__label {
+  color: var(--sb-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.sb-hud-pill__value {
+  font-family: var(--sb-font-display);
+  font-size: var(--sb-text-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-hud-pill.is-hidden {
+  display: none;
+}
+
+.sb-hud-mini-bar {
+  width: 54px;
+  height: 8px;
+  border-radius: var(--sb-radius-pill);
+  background: rgba(30, 41, 75, 0.15);
+  overflow: hidden;
+}
+
+.sb-hud-mini-bar__fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--sb-mint-bright), var(--sb-sun-gold));
+  transition: width 0.25s ease;
+}
+
+#hud-wind-arrow {
+  display: inline-block;
+  font-size: 1rem;
+  color: var(--sb-sky-zenith);
+  transition: transform 0.2s ease;
+}

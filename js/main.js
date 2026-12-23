@@ -105,6 +105,7 @@
     }
 
     window.SkyboundState.update(dt);
+    window.SkyboundHUD.update(dt);
   }
 
   function render() {
@@ -146,6 +147,7 @@
       onEnter: (store) => {
         const level = window.SkyboundLevels[store.currentLevelIndex] || window.SkyboundLevels[0];
         window.SkyboundFrisbee.reset();
+        window.SkyboundFrisbee.state.throwsUsed = 0;
         window.SkyboundTargets.loadTargets(level.targets);
         window.SkyboundObstacles.loadObstacles(level.obstacles);
       },
@@ -162,6 +164,7 @@
     });
 
     window.SkyboundAimControls.attach(canvas);
+    window.SkyboundHUD.init();
     bindShowcaseControls();
     runBootSequence();
   }

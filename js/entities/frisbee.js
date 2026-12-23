@@ -35,7 +35,8 @@ window.SkyboundFrisbee = (function () {
     maxLaunchSpeed: MAX_LAUNCH_SPEED,
     gravity: GRAVITY,
     windX: 0,
-    windY: 0
+    windY: 0,
+    throwsUsed: 0
   };
 
   function reset() {
@@ -97,6 +98,7 @@ window.SkyboundFrisbee = (function () {
     state.vx = Math.cos(state.aimAngle) * speed;
     state.vy = Math.sin(state.aimAngle) * speed;
     state.isFlying = true;
+    state.throwsUsed += 1;
     return true;
   }
 

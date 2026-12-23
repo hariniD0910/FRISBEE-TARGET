@@ -130,6 +130,43 @@
       </div>
     </div>
 
+    <!-- Gameplay HUD (Visible in PLAYING / PAUSED states) -->
+    <div id="gameplay-hud" aria-label="Gameplay HUD">
+      <div class="sb-hud-group">
+        <div class="sb-hud-pill">
+          <span id="hud-level-name">LV 1 · Sunburst Valley</span>
+        </div>
+        <div class="sb-hud-pill">
+          <span class="sb-hud-pill__label">Score</span>
+          <span id="hud-score" class="sb-hud-pill__value">0</span>
+        </div>
+        <div class="sb-hud-pill">
+          <span class="sb-hud-pill__label">Time</span>
+          <span id="hud-time" class="sb-hud-pill__value">60s</span>
+        </div>
+        <div class="sb-hud-pill">
+          <span class="sb-hud-pill__label">Throws</span>
+          <span id="hud-throws" class="sb-hud-pill__value">5</span>
+        </div>
+        <div class="sb-hud-pill">
+          <span class="sb-hud-pill__label">Targets</span>
+          <span id="hud-targets" class="sb-hud-pill__value">0/3</span>
+          <div class="sb-hud-mini-bar">
+            <div id="hud-target-bar" class="sb-hud-mini-bar__fill"></div>
+          </div>
+        </div>
+        <div id="hud-wind" class="sb-hud-pill is-hidden">
+          <span id="hud-wind-arrow" aria-hidden="true">➔</span>
+          <span id="hud-wind-text">0 kt</span>
+        </div>
+      </div>
+
+      <div class="sb-hud-group">
+        <button id="hud-pause-btn" class="sb-btn sb-btn--secondary sb-btn--sm" type="button">⏸ Pause</button>
+        <button id="hud-restart-btn" class="sb-btn sb-btn--primary sb-btn--sm" type="button">↻ Restart</button>
+      </div>
+    </div>
+
     <!-- Clean Loading Screen Overlay -->
     <div id="loading-screen" role="status" aria-live="polite">
       <div class="loading-card">
@@ -160,6 +197,7 @@
   <script src="js/ui/frisbeeRenderer.js"></script>
   <script src="js/ui/targetRenderer.js"></script>
   <script src="js/ui/obstacleRenderer.js"></script>
+  <script src="js/ui/hudController.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
