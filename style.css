@@ -99,6 +99,7 @@ body {
 
 #game-canvas {
   display: block;
+  touch-action: none;
   border-radius: var(--sb-radius-sm);
   box-shadow: 0 28px 65px rgba(15, 25, 50, 0.5);
 }

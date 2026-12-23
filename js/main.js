@@ -72,6 +72,11 @@
       toggleShowcaseBtn.addEventListener("click", () => {
         const collapsed = showcase.classList.toggle("is-collapsed");
         toggleShowcaseBtn.textContent = collapsed ? "Show UI" : "Hide UI";
+        if (collapsed) {
+          window.SkyboundState.startLevel(0);
+        } else {
+          window.SkyboundState.goToMainMenu();
+        }
       });
     }
 
@@ -137,6 +142,13 @@
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
 
+    window.SkyboundState.registerState(window.GAME_STATES.PLAYING, {
+      onEnter: () => window.SkyboundFrisbee.reset(),
+      update: (dt) => window.SkyboundFrisbee.update(dt, LOGICAL_WIDTH, LOGICAL_HEIGHT),
+      render: (context) => window.SkyboundFrisbeeRenderer.render(context, window.SkyboundFrisbee)
+    });
+
+    window.SkyboundAimControls.attach(canvas);
     bindShowcaseControls();
     runBootSequence();
   }
