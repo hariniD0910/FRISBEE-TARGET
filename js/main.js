@@ -110,7 +110,8 @@
   }
 
   function render() {
-    window.SkyboundEnvironment.render(ctx, LOGICAL_WIDTH, LOGICAL_HEIGHT, elapsedTime);
+    const levelIndex = window.SkyboundState.getSnapshot().currentLevelIndex;
+    window.SkyboundEnvironment.render(ctx, LOGICAL_WIDTH, LOGICAL_HEIGHT, elapsedTime, { x: 0, y: 0 }, levelIndex);
     window.SkyboundState.render(ctx, LOGICAL_WIDTH, LOGICAL_HEIGHT);
   }
 
@@ -163,6 +164,7 @@
     window.SkyboundAimControls.attach(canvas);
     window.SkyboundHUD.init();
     window.SkyboundTutorial.init();
+    window.SkyboundLevelOverlay.init();
     bindShowcaseControls();
     runBootSequence();
   }

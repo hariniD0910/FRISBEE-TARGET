@@ -303,6 +303,36 @@ window.SkyboundEnvironment = (function () {
     ctx.restore();
   }
 
+  /**
+   * Optional floating stone bridge for Level 2: Cloud Bridge
+   */
+  function drawStoneBridge(ctx, time) {
+    ctx.save();
+    const startX = 365;
+    const endX = 895;
+    const baseY = 515;
+    const segments = 7;
+
+    for (let i = 0; i < segments; i++) {
+      const t = i / (segments - 1);
+      const x = startX + (endX - startX) * t;
+      const arch = Math.sin(t * Math.PI) * -28;
+      const bob = Math.sin(time * 1.4 + i * 0.6) * 3;
+      const y = baseY + arch + bob;
+
+      ctx.fillStyle = "#6d5d99";
+      ctx.beginPath();
+      ctx.roundRect(x - 28, y, 56, 20, 8);
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
+      ctx.beginPath();
+      ctx.roundRect(x - 24, y + 2, 48, 5, 3);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
   return {
     update(dt, width) {
       for (const cloud of CLOUD_LAYERS) {
@@ -327,7 +357,7 @@ window.SkyboundEnvironment = (function () {
      * @param {number} time - Elapsed time in seconds
      * @param {{x?: number, y?: number}} [parallax] - Optional subtle camera offset
      */
-    render(ctx, width, height, time, parallax = { x: 0, y: 0 }) {
+    render(ctx, width, height, time, parallax = { x: 0, y: 0 }, levelIndex = 0) {
       const px = parallax.x || 0;
       const py = parallax.y || 0;
 
@@ -349,6 +379,11 @@ window.SkyboundEnvironment = (function () {
       drawStoneFragment(ctx, 435 - px * 0.2, 575 + Math.sin(time * 1.1 + 1.4) * 7, 10, -time * 0.2);
       drawStoneFragment(ctx, 845 - px * 0.2, 540 + Math.sin(time * 1.2 + 2.6) * 9, 14, time * 0.18);
       drawStoneFragment(ctx, 1190 - px * 0.2, 410 + Math.sin(time * 1.4 + 0.7) * 6, 11, -time * 0.22);
+
+      // Level 2: Floating Stone Bridge
+      if (levelIndex === 1) {
+        drawStoneBridge(ctx, time);
+      }
 
       // 4, 5 & 6. Detailed Grass-Covered Islands with Trees, Flowers & Waterfalls
       drawGardenIsland(

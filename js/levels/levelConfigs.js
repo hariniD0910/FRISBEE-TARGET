@@ -33,7 +33,7 @@ window.SkyboundLevels = [
   {
     id: 2,
     name: "Cloud Bridge",
-    subtitle: "Moving Targets",
+    subtitle: "Moving Targets & Cloud Hazards",
     theme: {
       name: "cloud-bridge",
       skyTop: "#2b67c9",
@@ -43,18 +43,20 @@ window.SkyboundLevels = [
     },
     playerStart: { x: 225, y: 485 },
     targets: [
-      { type: "horizontal", x: 620, y: 320, amplitude: 80, speed: 1.5, points: 150 },
-      { type: "vertical", x: 930, y: 350, amplitude: 75, speed: 1.7, points: 150 },
-      { type: "stationary", x: 1080, y: 270, points: 150 }
+      { type: "horizontal", x: 590, y: 310, amplitude: 75, speed: 1.5, points: 150 },
+      { type: "vertical", x: 870, y: 330, amplitude: 80, speed: 1.7, points: 200 },
+      { type: "horizontal", x: 1060, y: 240, amplitude: 55, speed: 1.9, points: 200 }
     ],
     obstacles: [
-      { type: "platform", x: 760, y: 470, width: 130, height: 30, moveAxis: "x", amplitude: 55, speed: 1.2 }
+      { type: "cloud", x: 500, y: 410, width: 105, height: 32, moveAxis: "y", amplitude: 48, speed: 1.4 },
+      { type: "cloud", x: 740, y: 260, width: 110, height: 34, moveAxis: "x", amplitude: 50, speed: 1.2 },
+      { type: "platform", x: 760, y: 470, width: 130, height: 28, moveAxis: "x", amplitude: 55, speed: 1.2 }
     ],
     wind: { x: 18, y: 0 },
-    timeLimit: 60,
-    maxThrows: 6,
-    requiredScore: 300,
-    instructions: "Lead your throws to match moving targets and watch the gentle tailwind."
+    timeLimit: 55,
+    maxThrows: 5,
+    requiredScore: 350,
+    instructions: "Time your throws past the drifting cloud barriers over the floating stone bridge."
   },
   {
     id: 3,
