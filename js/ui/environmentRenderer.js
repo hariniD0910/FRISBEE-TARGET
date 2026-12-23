@@ -407,6 +407,21 @@ window.SkyboundEnvironment = (function () {
         ctx.restore();
       }
 
+      // Level 4: Rainbow Canopy rainbow bridge
+      if (levelIndex === 3) {
+        const colors = ["#f472b6", "#ffd166", "#5eead4", "#7ec8f8", "#c4b5fd"];
+        ctx.save();
+        ctx.globalAlpha = 0.45;
+        colors.forEach((col, i) => {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.arc(640, 560, 290 - i * 8, Math.PI * 1.12, Math.PI * 1.88);
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
       // 4, 5 & 6. Detailed Grass-Covered Islands with Trees, Flowers & Waterfalls
       drawGardenIsland(
         ctx,

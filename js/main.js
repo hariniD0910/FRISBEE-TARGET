@@ -150,6 +150,10 @@
         window.SkyboundLevelLoader.loadLevel(store.currentLevelIndex);
       },
       update: (dt) => {
+        if (window.SkyboundState.getSnapshot().currentLevelIndex === 3) {
+          window.SkyboundFrisbee.state.windX = Math.cos(elapsedTime * 0.55) * 38;
+          window.SkyboundFrisbee.state.windY = Math.sin(elapsedTime * 0.55) * 16;
+        }
         window.SkyboundFrisbee.update(dt, LOGICAL_WIDTH, LOGICAL_HEIGHT);
         window.SkyboundObstacles.update(dt, window.SkyboundFrisbee);
         window.SkyboundTargets.update(dt, window.SkyboundFrisbee);
