@@ -13,105 +13,57 @@
       Your browser does not support HTML5 Canvas.
     </canvas>
 
-    <!-- Visual Design System Showcase (No gameplay yet) -->
-    <div id="design-showcase">
-      <!-- Top Bar: Score Panels & UI Visibility Toggle -->
-      <header class="showcase-topbar">
-        <div class="showcase-hud-group">
-          <div class="sb-score-panel">
-            <span class="sb-score-panel__orb" aria-hidden="true">★</span>
-            <div>
-              <span class="sb-score-panel__label">Garden Score</span>
-              <span class="sb-score-panel__value">12,450</span>
-            </div>
-          </div>
+    <!-- 1. Main Menu Screen -->
+    <section id="main-menu-screen" class="sb-screen" aria-label="Main Menu">
+      <div class="sb-logo">
+        <h1 class="sb-logo__title">SKYBOUND</h1>
+        <span class="sb-logo__ribbon">THE FLOATING GARDENS</span>
+      </div>
+      <div class="sb-menu-card">
+        <button id="menu-play-btn" class="sb-btn sb-btn--primary" type="button">▶ Play</button>
+        <button id="menu-levels-btn" class="sb-btn sb-btn--secondary" type="button">Select Garden</button>
+        <button id="menu-settings-btn" class="sb-btn sb-btn--secondary" type="button">⚙ Settings</button>
+      </div>
+    </section>
 
-          <div class="sb-score-panel">
-            <span class="sb-score-panel__orb sb-score-panel__orb--mint" aria-hidden="true">✦</span>
-            <div>
-              <span class="sb-score-panel__label">Sun Petals</span>
-              <span class="sb-score-panel__value">18 / 24</span>
-            </div>
-          </div>
-        </div>
+    <!-- 2. Level Selection Screen -->
+    <section id="level-select-screen" class="sb-screen" aria-label="Level Selection">
+      <div class="sb-logo">
+        <h2 class="sb-logo__title" style="font-size: 2.2rem;">SELECT GARDEN</h2>
+      </div>
+      <div id="level-select-grid" class="sb-level-grid"></div>
+      <button id="levels-back-btn" class="sb-btn sb-btn--secondary" type="button">← Back to Menu</button>
+    </section>
 
-        <button id="toggle-showcase-btn" class="sb-btn sb-btn--secondary sb-btn--sm" type="button">
-          Hide UI
-        </button>
-      </header>
+    <!-- 3. Settings Screen -->
+    <section id="settings-screen" class="sb-screen" aria-label="Settings">
+      <div class="sb-menu-card">
+        <h2 class="sb-modal__title">Settings</h2>
+        <label class="sb-setting-row">
+          <span>Trajectory Guide</span>
+          <input type="checkbox" checked />
+        </label>
+        <label class="sb-setting-row">
+          <span>Sound Effects</span>
+          <input type="checkbox" checked />
+        </label>
+        <label class="sb-setting-row">
+          <span>Ambient Particles</span>
+          <input type="checkbox" checked />
+        </label>
+        <button id="settings-back-btn" class="sb-btn sb-btn--primary" type="button">← Back</button>
+      </div>
+    </section>
 
-      <!-- Center Showcase Grid: Logo, Buttons, Level Cards, Progress, Instructions -->
-      <main class="showcase-grid">
-        <!-- Column 1: Logo + Primary/Secondary Buttons -->
-        <section class="showcase-stack">
-          <div class="sb-logo">
-            <h1 class="sb-logo__title">SKYBOUND</h1>
-            <span class="sb-logo__ribbon">THE FLOATING GARDENS</span>
-          </div>
-
-          <div class="showcase-actions">
-            <button id="open-modal-btn" class="sb-btn sb-btn--primary" type="button">
-              Open Modal Preview
-            </button>
-            <button class="sb-btn sb-btn--secondary" type="button">
-              Secondary Action
-            </button>
-          </div>
-        </section>
-
-        <!-- Column 2: Level Cards -->
-        <section class="showcase-stack">
-          <article class="sb-level-card">
-            <div class="sb-level-card__crest">
-              <span class="sb-level-card__badge">GARDEN 01</span>
-              <span class="sb-level-card__stars" aria-label="3 of 3 stars">★★★</span>
-            </div>
-            <h2 class="sb-level-card__title">Sunburst Valley</h2>
-            <p class="sb-level-card__sub">Gentle breezes &amp; floating terraces</p>
-          </article>
-
-          <article class="sb-level-card sb-level-card--lavender">
-            <div class="sb-level-card__crest">
-              <span class="sb-level-card__badge">GARDEN 02</span>
-              <span class="sb-level-card__stars" aria-label="2 of 3 stars">★★☆</span>
-            </div>
-            <h2 class="sb-level-card__title">Lavender Cascades</h2>
-            <p class="sb-level-card__sub">Drifting rings &amp; sunlit waterfalls</p>
-          </article>
-        </section>
-
-        <!-- Column 3: Progress Indicators & Instruction Panel -->
-        <section class="showcase-stack">
-          <div class="showcase-progress-card">
-            <div class="showcase-label-row">
-              <span>SANCTUARY PROGRESS</span>
-              <span>68%</span>
-            </div>
-            <div class="sb-progress-track" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
-              <div class="sb-progress-fill" style="width: 68%;"></div>
-            </div>
-            <div class="sb-step-dots" aria-label="Stage progress">
-              <span class="sb-step-dot is-complete"></span>
-              <span class="sb-step-dot is-complete"></span>
-              <span class="sb-step-dot is-active"></span>
-              <span class="sb-step-dot"></span>
-              <span class="sb-step-dot"></span>
-            </div>
-          </div>
-
-          <aside class="sb-instruction-panel">
-            <span class="sb-instruction-panel__header">Flight Guide</span>
-            <ol class="sb-instruction-list">
-              <li><span class="sb-instruction-num">1</span> Aim along the golden wind arc.</li>
-              <li><span class="sb-instruction-num">2</span> Release to glide past garden arches.</li>
-              <li><span class="sb-instruction-num">3</span> Land in the sunlit sanctuary ring.</li>
-            </ol>
-          </aside>
-        </section>
-      </main>
-
-      <div></div>
-    </div>
+    <!-- 4. Pause Menu Screen -->
+    <section id="pause-menu-screen" class="sb-screen" aria-label="Pause Menu">
+      <div class="sb-menu-card">
+        <h2 class="sb-modal__title">Game Paused</h2>
+        <button id="pause-resume-btn" class="sb-btn sb-btn--primary" type="button">▶ Resume</button>
+        <button id="pause-restart-btn" class="sb-btn sb-btn--secondary" type="button">↻ Restart Level</button>
+        <button id="pause-menu-btn" class="sb-btn sb-btn--secondary" type="button">Main Menu</button>
+      </div>
+    </section>
 
     <!-- 7. Modal Window Component -->
     <div id="preview-modal" class="sb-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -209,6 +161,7 @@
   <script src="js/ui/obstacleRenderer.js"></script>
   <script src="js/ui/hudController.js"></script>
   <script src="js/ui/levelOverlay.js"></script>
+  <script src="js/ui/navigationController.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

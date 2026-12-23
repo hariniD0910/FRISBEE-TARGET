@@ -172,6 +172,7 @@
     window.SkyboundHUD.init();
     window.SkyboundTutorial.init();
     window.SkyboundLevelOverlay.init();
+    window.SkyboundNavigation.init();
     bindShowcaseControls();
     runBootSequence();
   }

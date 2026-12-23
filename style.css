@@ -780,3 +780,84 @@ body {
   font-weight: 600;
   color: var(--sb-ink-twilight);
 }
+
+/* ==========================================================================
+   Navigation Screens (Main Menu, Level Select, Settings, Pause)
+   ========================================================================== */
+
+.sb-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sb-space-5);
+  padding: var(--sb-space-5);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease;
+}
+
+.sb-screen.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.sb-menu-card {
+  width: min(440px, 92vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sb-space-3);
+  padding: var(--sb-space-6) var(--sb-space-5);
+  border-radius: var(--sb-radius-lg);
+  background: var(--sb-grad-glass);
+  border: 3px solid rgba(255, 255, 255, 0.94);
+  box-shadow: var(--sb-shadow-elevated);
+  text-align: center;
+}
+
+.sb-menu-card .sb-btn {
+  width: 100%;
+}
+
+.sb-level-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--sb-space-4);
+  width: min(980px, 94vw);
+}
+
+.sb-level-card {
+  text-align: left;
+  cursor: pointer;
+}
+
+.sb-level-card.is-locked {
+  opacity: 0.62;
+  filter: grayscale(0.45);
+  cursor: not-allowed;
+}
+
+.sb-level-card.is-locked:hover {
+  transform: none;
+  box-shadow: var(--sb-shadow-soft);
+}
+
+.sb-setting-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sb-space-2) var(--sb-space-3);
+  border-radius: var(--sb-radius-sm);
+  background: rgba(255, 255, 255, 0.65);
+  font-size: var(--sb-text-sm);
+  font-weight: 700;
+}
