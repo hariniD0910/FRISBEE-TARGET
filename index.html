@@ -3,28 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frisbee Target: The Art of Flight</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <title>Skybound – The Floating Gardens</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="game-wrapper">
-    <header class="game-header">
-      <h1 class="game-title">FRISBEE TARGET</h1>
-      <p class="game-subtitle">THE ART OF FLIGHT</p>
-    </header>
+  <!-- Full-screen viewport that centers the 16:9 game canvas without stretching -->
+  <div id="viewport">
+    <canvas id="game-canvas" width="1280" height="720">
+      Your browser does not support HTML5 Canvas.
+    </canvas>
 
-    <main class="canvas-container">
-      <canvas id="game-canvas" width="1280" height="720">
-        Your browser does not support HTML5 Canvas.
-      </canvas>
-    </main>
+    <!-- Clean Loading Screen Overlay -->
+    <div id="loading-screen" role="status" aria-live="polite">
+      <div class="loading-card">
+        <p class="loading-eyebrow">2D SPORTS ARCADE</p>
+        <h1 class="loading-title">SKYBOUND</h1>
+        <p class="loading-subtitle">THE FLOATING GARDENS</p>
 
-    <footer class="game-footer">
-      <span>Phase 1: Project Scaffolding Ready</span>
-    </footer>
+        <div class="loading-bar-track" aria-hidden="true">
+          <div id="loading-bar-fill"></div>
+        </div>
+
+        <p id="loading-status">Initializing canvas...</p>
+      </div>
+    </div>
   </div>
 
-  <script src="js/config.js"></script>
+  <!-- Main entry point (no build step or module bundler required) -->
   <script src="js/main.js"></script>
 </body>
 </html>
