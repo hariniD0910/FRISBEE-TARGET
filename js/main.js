@@ -145,11 +145,7 @@
 
     window.SkyboundState.registerState(window.GAME_STATES.PLAYING, {
       onEnter: (store) => {
-        const level = window.SkyboundLevels[store.currentLevelIndex] || window.SkyboundLevels[0];
-        window.SkyboundFrisbee.reset();
-        window.SkyboundFrisbee.state.throwsUsed = 0;
-        window.SkyboundTargets.loadTargets(level.targets);
-        window.SkyboundObstacles.loadObstacles(level.obstacles);
+        window.SkyboundLevelLoader.loadLevel(store.currentLevelIndex);
       },
       update: (dt) => {
         window.SkyboundFrisbee.update(dt, LOGICAL_WIDTH, LOGICAL_HEIGHT);
