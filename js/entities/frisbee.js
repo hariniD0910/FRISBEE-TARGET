@@ -18,6 +18,8 @@ window.SkyboundFrisbee = (function () {
     anchorY: ANCHOR_Y,
     x: ANCHOR_X,
     y: ANCHOR_Y,
+    prevX: ANCHOR_X,
+    prevY: ANCHOR_Y,
     vx: 0,
     vy: 0,
     _accumulator: 0,
@@ -39,6 +41,8 @@ window.SkyboundFrisbee = (function () {
   function reset() {
     state.x = state.anchorX;
     state.y = state.anchorY;
+    state.prevX = state.anchorX;
+    state.prevY = state.anchorY;
     state.vx = 0;
     state.vy = 0;
     state._accumulator = 0;
@@ -106,6 +110,9 @@ window.SkyboundFrisbee = (function () {
     state.rotation = (state.rotation + spin * dt) % (Math.PI * 2);
 
     if (state.isFlying) {
+      state.prevX = state.x;
+      state.prevY = state.y;
+
       window.SkyboundPhysics.integrateFixed(state, dt, {
         gravity: state.gravity,
         windX: state.windX,

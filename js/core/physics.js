@@ -105,6 +105,29 @@ window.SkyboundPhysics = (function () {
   }
 
   /**
+   * Checks whether a line segment (x1, y1) -> (x2, y2) intersects a circle (cx, cy, r).
+   * Prevents fast-moving frisbees from tunneling through targets.
+   */
+  function segmentCircleIntersects(x1, y1, x2, y2, cx, cy, r) {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const lenSq = dx * dx + dy * dy;
+
+    if (lenSq === 0) {
+      const distSq = (cx - x1) * (cx - x1) + (cy - y1) * (cy - y1);
+      return distSq <= r * r;
+    }
+
+    let t = ((cx - x1) * dx + (cy - y1) * dy) / lenSq;
+    t = Math.max(0, Math.min(1, t));
+
+    const closestX = x1 + t * dx;
+    const closestY = y1 + t * dy;
+    const distSq = (cx - closestX) * (cx - closestX) + (cy - closestY) * (cy - closestY);
+    return distSq <= r * r;
+  }
+
+  /**
    * Checks whether a circular entity has left the playable flight boundaries.
    */
   function isOutOfBounds(entity, arenaWidth, arenaHeight, margin = 60) {
@@ -124,6 +147,7 @@ window.SkyboundPhysics = (function () {
     predictTrajectory,
     getBoundingCircle,
     getAABB,
+    segmentCircleIntersects,
     isOutOfBounds
   };
 })();
