@@ -78,11 +78,11 @@ window.SkyboundLevels = [
       { type: "crystal", x: 560, y: 420, width: 34, height: 110 },
       { type: "crystal", x: 820, y: 250, width: 34, height: 95, moveAxis: "y", amplitude: 35, speed: 1.3 }
     ],
-    wind: { x: -24, y: 0 },
+    wind: { x: -32, y: -8 },
     timeLimit: 55,
     maxThrows: 5,
     requiredScore: 350,
-    instructions: "Arc your throws over the crystal pillars and account for the light headwind."
+    instructions: "Arc your throws over the crystal pillars and read the headwind indicator."
   },
   {
     id: 4,

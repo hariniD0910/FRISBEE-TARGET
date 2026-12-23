@@ -385,6 +385,28 @@ window.SkyboundEnvironment = (function () {
         drawStoneBridge(ctx, time);
       }
 
+      // Level 3: Crystal Falls ambient crystal spires
+      if (levelIndex === 2) {
+        ctx.save();
+        ctx.globalAlpha = 0.65;
+        ctx.fillStyle = "#c4b5fd";
+        ctx.beginPath();
+        ctx.moveTo(130, 515);
+        ctx.lineTo(148, 445);
+        ctx.lineTo(166, 515);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#67e8f9";
+        ctx.beginPath();
+        ctx.moveTo(1110, 490);
+        ctx.lineTo(1126, 425);
+        ctx.lineTo(1142, 490);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
       // 4, 5 & 6. Detailed Grass-Covered Islands with Trees, Flowers & Waterfalls
       drawGardenIsland(
         ctx,
