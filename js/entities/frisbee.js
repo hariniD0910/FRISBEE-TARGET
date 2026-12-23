@@ -20,6 +20,7 @@ window.SkyboundFrisbee = (function () {
     y: ANCHOR_Y,
     vx: 0,
     vy: 0,
+    _accumulator: 0,
     radius: 24,
     rotation: 0,
     idleSpinSpeed: 1.2,
@@ -30,7 +31,9 @@ window.SkyboundFrisbee = (function () {
     aimPower: 0, // 0.0 to 1.0
     maxDragDistance: MAX_DRAG_DISTANCE,
     maxLaunchSpeed: MAX_LAUNCH_SPEED,
-    gravity: GRAVITY
+    gravity: GRAVITY,
+    windX: 0,
+    windY: 0
   };
 
   function reset() {
@@ -38,6 +41,7 @@ window.SkyboundFrisbee = (function () {
     state.y = state.anchorY;
     state.vx = 0;
     state.vy = 0;
+    state._accumulator = 0;
     state.isFlying = false;
     state.isAiming = false;
     state.aimPower = 0;
@@ -102,39 +106,43 @@ window.SkyboundFrisbee = (function () {
     state.rotation = (state.rotation + spin * dt) % (Math.PI * 2);
 
     if (state.isFlying) {
-      state.vy += state.gravity * dt;
-      state.x += state.vx * dt;
-      state.y += state.vy * dt;
+      window.SkyboundPhysics.integrateFixed(state, dt, {
+        gravity: state.gravity,
+        windX: state.windX,
+        windY: state.windY
+      });
 
-      // Reset to throwing point if it leaves the visible arena
-      if (
-        state.x < -80 ||
-        state.x > boundsWidth + 80 ||
-        state.y > boundsHeight + 80
-      ) {
+      if (window.SkyboundPhysics.isOutOfBounds(state, boundsWidth, boundsHeight)) {
         reset();
       }
     }
   }
 
   function getTrajectoryPoints(steps = 16, stepDt = 0.055) {
-    const points = [];
     if (!state.isAiming || state.aimPower < MIN_POWER_THRESHOLD) {
-      return points;
+      return [];
     }
 
     const speed = state.aimPower * state.maxLaunchSpeed;
-    const vx = Math.cos(state.aimAngle) * speed;
-    const vy = Math.sin(state.aimAngle) * speed;
+    const startState = {
+      x: state.anchorX,
+      y: state.anchorY,
+      vx: Math.cos(state.aimAngle) * speed,
+      vy: Math.sin(state.aimAngle) * speed
+    };
 
-    for (let i = 1; i <= steps; i++) {
-      const t = i * stepDt;
-      points.push({
-        x: state.anchorX + vx * t,
-        y: state.anchorY + vy * t + 0.5 * state.gravity * t * t
-      });
-    }
-    return points;
+    return window.SkyboundPhysics.predictTrajectory(startState, steps, stepDt, {
+      gravity: state.gravity,
+      windX: state.windX,
+      windY: state.windY
+    });
+  }
+
+  function getBounds() {
+    return {
+      circle: window.SkyboundPhysics.getBoundingCircle(state),
+      aabb: window.SkyboundPhysics.getAABB(state)
+    };
   }
 
   return {
@@ -145,6 +153,7 @@ window.SkyboundFrisbee = (function () {
     releaseAim,
     cancelAim,
     update,
-    getTrajectoryPoints
+    getTrajectoryPoints,
+    getBounds
   };
 })();
