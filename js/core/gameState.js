@@ -29,7 +29,12 @@ window.SkyboundState = (function () {
     unlockedLevelIndex: 0, // Highest unlocked level
     levelTimer: 0,
     score: 0,
-    lastResult: null
+    lastResult: null,
+    levelProgress: Array.from({ length: TOTAL_LEVELS }, () => ({
+      completed: false,
+      stars: 0,
+      bestScore: 0
+    }))
   };
 
   // Registered state lifecycle handlers: { [stateName]: { onEnter, onExit, update, render, handleInput } }
@@ -175,15 +180,37 @@ window.SkyboundState = (function () {
   }
 
   /**
-   * 4. Level completion correctly unlocks the next level.
+   * Calculates 1-3 stars from actual gameplay performance.
+   */
+  function calculateStars(levelIndex, finalScore) {
+    const level = window.SkyboundLevels?.[levelIndex];
+    const req = level?.requiredScore ?? 200;
+    const throwsUsed = window.SkyboundFrisbee?.state?.throwsUsed ?? 0;
+    const maxThrows = level?.maxThrows ?? 5;
+
+    if (finalScore >= req * 1.4 && throwsUsed <= maxThrows - 1) return 3;
+    if (finalScore >= req * 1.15) return 2;
+    return 1;
+  }
+
+  /**
+   * 4. Level completion correctly unlocks the next level & records stars/best score.
    */
   function completeLevel(finalScore = store.score) {
     if (store.currentState !== S.PLAYING) return false;
+
+    const stars = calculateStars(store.currentLevelIndex, finalScore);
+    const entry = store.levelProgress[store.currentLevelIndex];
+    entry.completed = true;
+    entry.stars = Math.max(entry.stars, stars);
+    entry.bestScore = Math.max(entry.bestScore, finalScore);
 
     store.score = finalScore;
     store.lastResult = {
       levelIndex: store.currentLevelIndex,
       score: finalScore,
+      stars,
+      bestScore: entry.bestScore,
       time: store.levelTimer
     };
 

@@ -21,12 +21,18 @@ window.SkyboundLevelOverlay = (function () {
       const level = window.SkyboundLevels[snap.currentLevelIndex] || window.SkyboundLevels[0];
 
       if (newState === S.LEVEL_COMPLETE) {
+        const res = snap.lastResult || {};
+        const starsText = "★".repeat(res.stars || 1) + "☆".repeat(3 - (res.stars || 1));
+        const progressDots = snap.levelProgress
+          .map((p, i) => (p.completed ? `●${i + 1}` : i <= snap.unlockedLevelIndex ? `○${i + 1}` : `🔒${i + 1}`))
+          .join("  ");
+
         showModal({
-          crest: `LEVEL ${level.id} COMPLETE`,
+          crest: `LEVEL ${level.id} COMPLETE · ${starsText}`,
           title: `${level.name} Cleared!`,
-          body: `Score: ${snap.score.toLocaleString()} · Time: ${Math.round(snap.levelTimer)}s. Ready for the next floating garden?`,
+          body: `Score: ${snap.score.toLocaleString()} · Best: ${(res.bestScore || snap.score).toLocaleString()} · Time: ${Math.round(snap.levelTimer)}s\nProgress: ${progressDots}`,
           primaryText: "Next Level →",
-          secondaryText: "Replay",
+          secondaryText: "Retry",
           onPrimary: () => {
             hideModal();
             window.SkyboundState.startLevel(snap.currentLevelIndex + 1);
@@ -53,10 +59,12 @@ window.SkyboundLevelOverlay = (function () {
           }
         });
       } else if (newState === S.FINAL_VICTORY) {
+        const totalStars = snap.levelProgress.reduce((sum, p) => sum + p.stars, 0);
+        const totalBest = snap.levelProgress.reduce((sum, p) => sum + p.bestScore, 0);
         showModal({
-          crest: "CHAMPION OF THE SKIES",
+          crest: `CHAMPION OF THE SKIES · ${totalStars}/15 ★`,
           title: "Celestial Crown Complete!",
-          body: `Congratulations! You mastered all 5 floating gardens with a final score of ${snap.score.toLocaleString()}.`,
+          body: `All 5 Floating Gardens mastered! Final Score: ${snap.score.toLocaleString()} · Total Best Score: ${totalBest.toLocaleString()}.`,
           primaryText: "Play Again",
           secondaryText: "Main Menu",
           onPrimary: () => {
