@@ -91,11 +91,11 @@
 
   function update(dt) {
     elapsedTime += dt;
-    window.SkyboundBackdrop.update(dt, LOGICAL_WIDTH);
+    window.SkyboundEnvironment.update(dt, LOGICAL_WIDTH);
   }
 
   function render() {
-    window.SkyboundBackdrop.render(ctx, LOGICAL_WIDTH, LOGICAL_HEIGHT, elapsedTime);
+    window.SkyboundEnvironment.render(ctx, LOGICAL_WIDTH, LOGICAL_HEIGHT, elapsedTime);
   }
 
   function gameLoop(timestamp) {
