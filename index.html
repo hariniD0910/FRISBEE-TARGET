@@ -44,8 +44,12 @@
           <input type="checkbox" checked />
         </label>
         <label class="sb-setting-row">
-          <span>Sound Effects</span>
-          <input type="checkbox" checked />
+          <span>Sound Effects Volume</span>
+          <input id="setting-sfx-vol" type="range" min="0" max="100" value="70" />
+        </label>
+        <label class="sb-setting-row">
+          <span>Music Volume</span>
+          <input id="setting-music-vol" type="range" min="0" max="100" value="40" />
         </label>
         <label class="sb-setting-row">
           <span>Ambient Particles</span>
@@ -147,6 +151,7 @@
 
   <!-- Scripts (no build step or module bundler required) -->
   <script src="js/core/gameState.js"></script>
+  <script src="js/core/audioManager.js"></script>
   <script src="js/core/physics.js"></script>
   <script src="js/core/aimControls.js"></script>
   <script src="js/entities/frisbee.js"></script>

@@ -175,6 +175,7 @@ window.SkyboundObstacles = (function () {
               ? "#ffd166"
               : "#ffffff";
           spawnSparks(frisbee.state.x, frisbee.state.y, sparkColor);
+          window.SkyboundAudio?.playObstacleHit();
 
           if (obs.isHazard) {
             frisbee.reset();

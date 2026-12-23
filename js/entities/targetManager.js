@@ -137,6 +137,7 @@ window.SkyboundTargets = (function () {
           totalScore += t.points;
           spawnHitParticles(t.x, t.y);
           spawnScorePopup(t.x, t.y, t.points);
+          window.SkyboundAudio?.playTargetHit();
         }
       }
     }

@@ -7,6 +7,30 @@ window.SkyboundFrisbeeRenderer = (function () {
   "use strict";
 
   const P = window.SKYBOUND_TOKENS.palette;
+  const trail = [];
+  const MAX_TRAIL = 12;
+
+  function renderTrail(ctx, frisbee) {
+    const s = frisbee.state;
+    if (s.isFlying) {
+      trail.push({ x: s.x, y: s.y });
+      if (trail.length > MAX_TRAIL) trail.shift();
+    } else if (trail.length > 0) {
+      trail.length = 0;
+    }
+
+    for (let i = 0; i < trail.length; i++) {
+      const pt = trail[i];
+      const ratio = (i + 1) / trail.length;
+      ctx.save();
+      ctx.globalAlpha = ratio * 0.42;
+      ctx.fillStyle = i % 2 === 0 ? "#67e8f9" : P.sunGold;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, s.radius * 0.45 * ratio, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
 
   function renderAimGuide(ctx, frisbee) {
     const s = frisbee.state;
@@ -123,6 +147,7 @@ window.SkyboundFrisbeeRenderer = (function () {
   return {
     render(ctx, frisbee) {
       renderAimGuide(ctx, frisbee);
+      renderTrail(ctx, frisbee);
       renderFrisbee(ctx, frisbee);
     }
   };

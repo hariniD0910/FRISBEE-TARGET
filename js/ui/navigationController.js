@@ -116,8 +116,25 @@ window.SkyboundNavigation = (function () {
       );
     });
 
+    // Volume sliders
+    document.getElementById("setting-sfx-vol")?.addEventListener("input", (e) => {
+      window.SkyboundAudio?.setSfxVolume(Number(e.target.value) / 100);
+    });
+    document.getElementById("setting-music-vol")?.addEventListener("input", (e) => {
+      window.SkyboundAudio?.setMusicVolume(Number(e.target.value) / 100);
+    });
+
+    // Button click SFX
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("button")) {
+        window.SkyboundAudio?.playClick();
+      }
+    });
+
     // Sync screens with SkyboundState
     window.SkyboundState.subscribe((newState) => {
+      if (newState === S.LEVEL_COMPLETE) window.SkyboundAudio?.playLevelComplete();
+      if (newState === S.FINAL_VICTORY) window.SkyboundAudio?.playVictory();
       showScreen(mainMenuEl, newState === S.MAIN_MENU);
       showScreen(levelSelectEl, newState === S.LEVEL_SELECT);
       showScreen(pauseMenuEl, newState === S.PAUSED);

@@ -99,6 +99,7 @@ window.SkyboundFrisbee = (function () {
     state.vy = Math.sin(state.aimAngle) * speed;
     state.isFlying = true;
     state.throwsUsed += 1;
+    window.SkyboundAudio?.playThrow();
     return true;
   }
 
