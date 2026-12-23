@@ -143,20 +143,19 @@
     window.addEventListener("resize", resizeCanvas);
 
     window.SkyboundState.registerState(window.GAME_STATES.PLAYING, {
-      onEnter: () => {
+      onEnter: (store) => {
+        const level = window.SkyboundLevels[store.currentLevelIndex] || window.SkyboundLevels[0];
         window.SkyboundFrisbee.reset();
-        window.SkyboundTargets.loadTargets([
-          { type: "stationary", x: 520, y: 390, points: 100 },
-          { type: "horizontal", x: 740, y: 280, amplitude: 85, speed: 1.6, points: 150 },
-          { type: "vertical", x: 930, y: 370, amplitude: 75, speed: 1.8, points: 150 },
-          { type: "circular", x: 1070, y: 260, orbitRadius: 55, speed: 2.0, points: 250 }
-        ]);
+        window.SkyboundTargets.loadTargets(level.targets);
+        window.SkyboundObstacles.loadObstacles(level.obstacles);
       },
       update: (dt) => {
         window.SkyboundFrisbee.update(dt, LOGICAL_WIDTH, LOGICAL_HEIGHT);
+        window.SkyboundObstacles.update(dt, window.SkyboundFrisbee);
         window.SkyboundTargets.update(dt, window.SkyboundFrisbee);
       },
       render: (context) => {
+        window.SkyboundObstacleRenderer.render(context, window.SkyboundObstacles);
         window.SkyboundTargetRenderer.render(context, window.SkyboundTargets);
         window.SkyboundFrisbeeRenderer.render(context, window.SkyboundFrisbee);
       }
