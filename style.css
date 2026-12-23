@@ -1,17 +1,76 @@
 /* ==========================================================================
    SKYBOUND – THE FLOATING GARDENS
-   Base Layout, Full-Screen Viewport & Loading Screen Styles
+   Visual Design System: Tokens, Typography & 3D-Inspired Fantasy UI Components
    ========================================================================== */
 
 :root {
-  --bg-sky-deep: #0b1324;
-  --bg-sky-mid: #162844;
-  --accent-teal: #4ee1c1;
-  --accent-gold: #ffd479;
-  --text-light: #f4f8ff;
-  --text-muted: #9eb4d6;
+  /* Palette: Sky Blue, Mint Green, Golden Sunlight & Lavender */
+  --sb-sky-zenith: #4c8ee6;
+  --sb-sky-mid: #7ec8f8;
+  --sb-sky-horizon: #cceeff;
+
+  --sb-mint-light: #a7f3d0;
+  --sb-mint-bright: #5eead4;
+  --sb-mint-meadow: #34d399;
+  --sb-mint-deep: #0f766e;
+
+  --sb-sun-cream: #fff7d6;
+  --sb-sun-gold: #ffd166;
+  --sb-sun-amber: #f59e0b;
+
+  --sb-lavender-mist: #ede9fe;
+  --sb-lavender-soft: #c4b5fd;
+  --sb-lavender-bloom: #a78bfa;
+  --sb-lavender-deep: #5b4b8a;
+
+  --sb-cloud-white: #ffffff;
+  --sb-ink-twilight: #1e294b;
+  --sb-ink-muted: #51628a;
+
+  /* Gradients */
+  --sb-grad-glass: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(237, 233, 254, 0.84) 55%,
+    rgba(204, 238, 255, 0.86) 100%
+  );
+  --sb-grad-primary: linear-gradient(180deg, #ffe28a 0%, #ffb732 100%);
+  --sb-grad-secondary: linear-gradient(180deg, #99f6e4 0%, #34d399 100%);
+  --sb-grad-lavender: linear-gradient(180deg, #d8ccff 0%, #9b7ff7 100%);
+
+  /* Typography */
+  --sb-font-display: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --sb-font-body: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --sb-text-xs: 0.75rem;
+  --sb-text-sm: 0.875rem;
+  --sb-text-md: 1rem;
+  --sb-text-lg: 1.25rem;
+  --sb-text-xl: 1.75rem;
+
+  /* Spacing Scale */
+  --sb-space-1: 4px;
+  --sb-space-2: 8px;
+  --sb-space-3: 12px;
+  --sb-space-4: 16px;
+  --sb-space-5: 24px;
+  --sb-space-6: 32px;
+
+  /* Radii */
+  --sb-radius-sm: 12px;
+  --sb-radius-md: 20px;
+  --sb-radius-lg: 28px;
+  --sb-radius-pill: 999px;
+
+  /* Layered Depth & Natural Shadows */
+  --sb-shadow-soft: 0 10px 26px rgba(27, 43, 82, 0.16);
+  --sb-shadow-elevated: 0 20px 44px rgba(27, 43, 82, 0.24),
+    inset 0 2px 0 rgba(255, 255, 255, 0.9);
+  --sb-shadow-glow-sun: 0 10px 24px rgba(245, 158, 11, 0.35);
+  --sb-shadow-glow-mint: 0 10px 24px rgba(15, 118, 110, 0.28);
 }
 
+/* Reset & Full-Screen Viewport */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -23,13 +82,12 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 25%, var(--bg-sky-mid) 0%, var(--bg-sky-deep) 75%);
-  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: var(--text-light);
+  background: #172a4f;
+  font-family: var(--sb-font-body);
+  color: var(--sb-ink-twilight);
   user-select: none;
 }
 
-/* Full-screen container that centers the 1280x720 canvas with letterboxing */
 #viewport {
   position: relative;
   width: 100vw;
@@ -41,9 +99,8 @@ body {
 
 #game-canvas {
   display: block;
-  background-color: #0e1a30;
-  border-radius: 6px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  border-radius: var(--sb-radius-sm);
+  box-shadow: 0 28px 65px rgba(15, 25, 50, 0.5);
 }
 
 /* ==========================================================================
@@ -53,11 +110,11 @@ body {
 #loading-screen {
   position: fixed;
   inset: 0;
-  z-index: 10;
+  z-index: 50;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 30%, #1d3557 0%, #091120 80%);
+  background: radial-gradient(circle at 50% 30%, #7ec8f8 0%, #4c8ee6 55%, #27447a 100%);
   transition: opacity 0.45s ease, visibility 0.45s ease;
 }
 
@@ -70,56 +127,510 @@ body {
 .loading-card {
   width: min(440px, 88vw);
   text-align: center;
-  padding: 36px 28px;
-  border-radius: 16px;
-  background: rgba(14, 26, 48, 0.72);
-  border: 1px solid rgba(78, 225, 193, 0.28);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(8px);
-}
-
-.loading-eyebrow {
-  font-size: 0.72rem;
-  letter-spacing: 0.28em;
-  color: var(--accent-teal);
-  margin-bottom: 10px;
-}
-
-.loading-title {
-  font-size: clamp(2rem, 5vw, 2.8rem);
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  color: var(--text-light);
-  text-shadow: 0 4px 20px rgba(78, 225, 193, 0.35);
-}
-
-.loading-subtitle {
-  font-size: 0.85rem;
-  letter-spacing: 0.28em;
-  color: var(--accent-gold);
-  margin-top: 6px;
-  margin-bottom: 28px;
-}
-
-.loading-bar-track {
-  width: 100%;
-  height: 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  overflow: hidden;
-  margin-bottom: 14px;
-}
-
-#loading-bar-fill {
-  width: 0%;
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent-teal), var(--accent-gold));
-  transition: width 0.25s ease-out;
+  padding: var(--sb-space-6) var(--sb-space-5);
+  border-radius: var(--sb-radius-lg);
+  background: var(--sb-grad-glass);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--sb-shadow-elevated);
 }
 
 #loading-status {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  letter-spacing: 0.04em;
+  margin-top: var(--sb-space-3);
+  font-size: var(--sb-text-sm);
+  font-weight: 600;
+  color: var(--sb-ink-muted);
+}
+
+/* ==========================================================================
+   1. Game Logo Typography Treatment
+   ========================================================================== */
+
+.sb-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.sb-logo__title {
+  font-family: var(--sb-font-display);
+  font-size: clamp(2.2rem, 4.2vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  background: linear-gradient(180deg, #ffffff 0%, var(--sb-sun-cream) 48%, var(--sb-sun-gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 0 var(--sb-lavender-deep))
+    drop-shadow(0 10px 18px rgba(27, 43, 82, 0.35));
+}
+
+.sb-logo__ribbon {
+  margin-top: var(--sb-space-2);
+  padding: var(--sb-space-1) var(--sb-space-4);
+  border-radius: var(--sb-radius-pill);
+  background: linear-gradient(90deg, var(--sb-lavender-bloom), var(--sb-sky-zenith));
+  color: var(--sb-cloud-white);
+  font-size: var(--sb-text-xs);
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  box-shadow: 0 4px 12px rgba(91, 75, 138, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* ==========================================================================
+   2. Primary & Secondary Tactile 3D Buttons
+   ========================================================================== */
+
+.sb-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sb-space-2);
+  padding: 12px 26px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--sb-radius-pill);
+  font-family: var(--sb-font-display);
+  font-size: var(--sb-text-md);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.sb-btn--primary {
+  background: var(--sb-grad-primary);
+  color: #4a2c00;
+  box-shadow: 0 6px 0 #d97706, var(--sb-shadow-glow-sun),
+    inset 0 2px 0 rgba(255, 255, 255, 0.85);
+}
+
+.sb-btn--primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+.sb-btn--primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #d97706, 0 4px 10px rgba(245, 158, 11, 0.3);
+}
+
+.sb-btn--secondary {
+  background: var(--sb-grad-secondary);
+  color: #064e3b;
+  box-shadow: 0 6px 0 var(--sb-mint-deep), var(--sb-shadow-glow-mint),
+    inset 0 2px 0 rgba(255, 255, 255, 0.8);
+}
+
+.sb-btn--secondary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+.sb-btn--secondary:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--sb-mint-deep), 0 4px 10px rgba(15, 118, 110, 0.25);
+}
+
+.sb-btn--sm {
+  padding: 8px 18px;
+  font-size: var(--sb-text-sm);
+}
+
+/* ==========================================================================
+   3. Score Panels
+   ========================================================================== */
+
+.sb-score-panel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sb-space-3);
+  padding: var(--sb-space-2) var(--sb-space-4);
+  border-radius: var(--sb-radius-pill);
+  background: var(--sb-grad-glass);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--sb-shadow-soft), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+}
+
+.sb-score-panel__orb {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  font-weight: 800;
+  background: var(--sb-grad-primary);
+  color: #5c3600;
+  box-shadow: 0 3px 8px rgba(245, 158, 11, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.8);
+}
+
+.sb-score-panel__orb--mint {
+  background: var(--sb-grad-secondary);
+  color: #064e3b;
+  box-shadow: 0 3px 8px rgba(15, 118, 110, 0.28);
+}
+
+.sb-score-panel__label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sb-ink-muted);
+}
+
+.sb-score-panel__value {
+  display: block;
+  font-family: var(--sb-font-display);
+  font-size: var(--sb-text-lg);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--sb-ink-twilight);
+}
+
+/* ==========================================================================
+   4. Level Cards
+   ========================================================================== */
+
+.sb-level-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-space-2);
+  padding: var(--sb-space-4);
+  border-radius: var(--sb-radius-md);
+  background: var(--sb-grad-glass);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--sb-shadow-soft), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sb-level-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sb-shadow-elevated);
+}
+
+.sb-level-card__crest {
+  height: 54px;
+  border-radius: var(--sb-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--sb-space-3);
+  background: linear-gradient(135deg, var(--sb-sky-mid), var(--sb-mint-light));
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7);
+}
+
+.sb-level-card--lavender .sb-level-card__crest {
+  background: linear-gradient(135deg, var(--sb-lavender-soft), var(--sb-sky-horizon));
+}
+
+.sb-level-card__badge {
+  padding: 3px 10px;
+  border-radius: var(--sb-radius-pill);
+  background: rgba(255, 255, 255, 0.88);
+  font-size: var(--sb-text-xs);
+  font-weight: 800;
+  color: var(--sb-ink-twilight);
+}
+
+.sb-level-card__stars {
+  font-size: 0.95rem;
+  color: var(--sb-sun-amber);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.sb-level-card__title {
+  font-family: var(--sb-font-display);
+  font-size: var(--sb-text-md);
+  font-weight: 800;
+  color: var(--sb-ink-twilight);
+}
+
+.sb-level-card__sub {
+  font-size: var(--sb-text-xs);
+  color: var(--sb-ink-muted);
+}
+
+/* ==========================================================================
+   5. Progress Indicators
+   ========================================================================== */
+
+.sb-progress-track {
+  position: relative;
+  width: 100%;
+  height: 14px;
+  padding: 3px;
+  border-radius: var(--sb-radius-pill);
+  background: rgba(30, 41, 75, 0.14);
+  box-shadow: inset 0 2px 4px rgba(27, 43, 82, 0.22);
+}
+
+.sb-progress-fill {
+  height: 100%;
+  border-radius: var(--sb-radius-pill);
+  background: linear-gradient(90deg, var(--sb-mint-bright), var(--sb-sun-gold));
+  box-shadow: 0 0 10px rgba(255, 209, 102, 0.65),
+    inset 0 2px 0 rgba(255, 255, 255, 0.75);
+  transition: width 0.35s ease;
+}
+
+.sb-step-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sb-space-2);
+}
+
+.sb-step-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(81, 98, 138, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+.sb-step-dot.is-complete {
+  background: var(--sb-mint-meadow);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.55);
+}
+
+.sb-step-dot.is-active {
+  width: 26px;
+  border-radius: var(--sb-radius-pill);
+  background: var(--sb-sun-gold);
+  box-shadow: 0 0 10px rgba(255, 209, 102, 0.75);
+}
+
+/* ==========================================================================
+   6. Instruction Panels
+   ========================================================================== */
+
+.sb-instruction-panel {
+  padding: var(--sb-space-4);
+  border-radius: var(--sb-radius-md);
+  background: var(--sb-grad-glass);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow: var(--sb-shadow-soft), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+}
+
+.sb-instruction-panel__header {
+  display: inline-block;
+  margin-bottom: var(--sb-space-3);
+  padding: 4px 14px;
+  border-radius: var(--sb-radius-pill);
+  background: var(--sb-grad-lavender);
+  color: var(--sb-cloud-white);
+  font-size: var(--sb-text-xs);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sb-instruction-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-space-2);
+  font-size: var(--sb-text-sm);
+  color: var(--sb-ink-twilight);
+}
+
+.sb-instruction-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--sb-space-2);
+}
+
+.sb-instruction-num {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--sb-sun-cream);
+  border: 1.5px solid var(--sb-sun-gold);
+  font-size: var(--sb-text-xs);
+  font-weight: 800;
+  color: #7c4a03;
+}
+
+/* ==========================================================================
+   7. Modal Windows
+   ========================================================================== */
+
+.sb-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sb-space-4);
+  background: rgba(27, 43, 82, 0.48);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.sb-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.sb-modal {
+  position: relative;
+  width: min(460px, 92vw);
+  padding: var(--sb-space-6) var(--sb-space-5) var(--sb-space-5);
+  border-radius: var(--sb-radius-lg);
+  background: var(--sb-grad-glass);
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  box-shadow: var(--sb-shadow-elevated);
+  text-align: center;
+}
+
+.sb-modal__crest {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 20px;
+  border-radius: var(--sb-radius-pill);
+  background: var(--sb-grad-primary);
+  border: 2px solid var(--sb-cloud-white);
+  font-family: var(--sb-font-display);
+  font-size: var(--sb-text-xs);
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  color: #4a2c00;
+  box-shadow: var(--sb-shadow-glow-sun);
+}
+
+.sb-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--sb-cloud-white);
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--sb-ink-twilight);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sb-modal__title {
+  font-family: var(--sb-font-display);
+  font-size: var(--sb-text-xl);
+  font-weight: 900;
+  margin-bottom: var(--sb-space-2);
+}
+
+.sb-modal__body {
+  font-size: var(--sb-text-sm);
+  line-height: 1.55;
+  color: var(--sb-ink-muted);
+  margin-bottom: var(--sb-space-5);
+}
+
+.sb-modal__actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--sb-space-3);
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Design System Showcase Overlay (Non-Gameplay UI Preview)
+   ========================================================================== */
+
+#design-showcase {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--sb-space-4);
+  pointer-events: none;
+}
+
+#design-showcase.is-collapsed .showcase-grid {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+}
+
+.showcase-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sb-space-4);
+  pointer-events: auto;
+}
+
+.showcase-hud-group {
+  display: flex;
+  align-items: center;
+  gap: var(--sb-space-3);
+  flex-wrap: wrap;
+}
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: var(--sb-space-4);
+  max-width: 1120px;
+  width: 100%;
+  margin: auto;
+  pointer-events: auto;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.showcase-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-space-3);
+}
+
+.showcase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sb-space-3);
+  align-items: center;
+}
+
+.showcase-progress-card {
+  padding: var(--sb-space-4);
+  border-radius: var(--sb-radius-md);
+  background: var(--sb-grad-glass);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--sb-shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-space-3);
+}
+
+.showcase-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--sb-text-xs);
+  font-weight: 800;
+  color: var(--sb-ink-muted);
+}
+
+@media (max-width: 900px) {
+  .showcase-grid {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+    max-height: 70vh;
+  }
 }
