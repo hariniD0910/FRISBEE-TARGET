@@ -861,3 +861,37 @@ body {
   font-size: var(--sb-text-sm);
   font-weight: 700;
 }
+
+/* ==========================================================================
+   Responsive Polish (Laptop, Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  #gameplay-hud {
+    top: var(--sb-space-2);
+    left: var(--sb-space-2);
+    right: var(--sb-space-2);
+    gap: var(--sb-space-1);
+  }
+
+  .sb-hud-pill {
+    padding: 4px 10px;
+    font-size: 0.68rem;
+  }
+
+  .sb-hud-pill__value {
+    font-size: var(--sb-text-sm);
+  }
+
+  .sb-level-grid {
+    grid-template-columns: 1fr;
+    max-height: 58vh;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  #tutorial-banner {
+    bottom: var(--sb-space-2);
+    padding: var(--sb-space-2) var(--sb-space-3);
+  }
+}

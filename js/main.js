@@ -111,7 +111,12 @@
 
   function render() {
     const levelIndex = window.SkyboundState.getSnapshot().currentLevelIndex;
-    window.SkyboundEnvironment.render(ctx, LOGICAL_WIDTH, LOGICAL_HEIGHT, elapsedTime, { x: 0, y: 0 }, levelIndex);
+    const f = window.SkyboundFrisbee.state;
+    const parallax = {
+      x: (f.x - LOGICAL_WIDTH / 2) * 0.06,
+      y: (f.y - LOGICAL_HEIGHT / 2) * 0.04
+    };
+    window.SkyboundEnvironment.render(ctx, LOGICAL_WIDTH, LOGICAL_HEIGHT, elapsedTime, parallax, levelIndex);
     window.SkyboundState.render(ctx, LOGICAL_WIDTH, LOGICAL_HEIGHT);
   }
 
